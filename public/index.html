@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Seating Randomizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <aside class="sidebar">
+      <!-- User panel -->
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">?</div>
+          <div>
+            <div class="user-name" id="user-name">…</div>
+            <div class="user-role" id="user-role">…</div>
+          </div>
+        </div>
+        <div class="user-actions">
+          <button class="btn-link" id="change-pw-btn">Password</button>
+          <span class="sep">|</span>
+          <a href="/admin.html" id="admin-link" class="btn-link" style="display:none">Admin</a>
+          <span class="sep" id="admin-sep" style="display:none">|</span>
+          <button class="btn-link" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <h1 class="app-title">Lab Seating<br>Randomizer</h1>
+
+      <div class="control-section">
+        <h3>Grid Size</h3>
+        <div class="control-row">
+          <label>Rows</label>
+          <input type="number" id="rows-input" min="1" max="30" value="4">
+        </div>
+        <div class="control-row">
+          <label>Columns</label>
+          <input type="number" id="cols-input" min="1" max="30" value="6">
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h3>Table 1 Position</h3>
+        <p class="hint">Which corner is Table 1</p>
+        <div class="corner-grid">
+          <button class="corner-btn active" data-corner="top-left">↖ Top Left</button>
+          <button class="corner-btn" data-corner="top-right">Top Right ↗</button>
+          <button class="corner-btn" data-corner="bottom-left">↙ Bot Left</button>
+          <button class="corner-btn" data-corner="bottom-right">Bot Right ↘</button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h3>Numbering Order</h3>
+        <div class="direction-toggle">
+          <button class="dir-btn active" data-direction="horizontal">
+            <span class="dir-icon">→</span>
+            <span>Horizontal</span>
+            <span class="dir-sub">across rows</span>
+          </button>
+          <button class="dir-btn" data-direction="vertical">
+            <span class="dir-icon">↓</span>
+            <span>Vertical</span>
+            <span class="dir-sub">down columns</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="apply-btn" class="btn btn-primary">Apply Changes</button>
+        <button id="randomize-btn" class="btn btn-success">Randomize Students</button>
+        <button id="clear-btn" class="btn btn-danger">Clear All</button>
+      </div>
+
+      <div class="legend">
+        <p class="legend-title">Click a table to:</p>
+        <div class="legend-item"><div class="legend-cell"></div><span>Empty → disable it</span></div>
+        <div class="legend-item"><div class="legend-cell filled"></div><span>Occupied → relocate student</span></div>
+        <div class="legend-item"><div class="legend-cell dis"></div><span>Disabled → re-enable it</span></div>
+      </div>
+
+      <div class="status-bar" id="status-bar"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="toolbar">
+        <span id="grid-info" class="grid-info"></span>
+        <span id="assigned-info" class="assigned-info"></span>
+      </div>
+      <div class="grid-wrapper">
+        <div id="grid-root" class="grid-root"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Change-password modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>Change Password</h3>
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" id="pw-current" placeholder="Current password">
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="pw-new" placeholder="New password (min 4 chars)">
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input type="password" id="pw-confirm" placeholder="Confirm new password">
+      </div>
+      <div class="form-error" id="pw-error"></div>
+      <div class="modal-buttons">
+        <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm" class="btn btn-primary">Update Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

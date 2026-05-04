@@ -1,0 +1,15 @@
+{
+  "name": "lab-randomizer",
+  "version": "2.0.0",
+  "description": "Lab seating randomizer with auth, per-user data, priorities, and disable logic",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3"
+  }
+}

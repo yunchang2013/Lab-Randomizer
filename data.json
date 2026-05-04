@@ -1,0 +1,20 @@
+{
+  "config": {
+    "rows": 5,
+    "cols": 10,
+    "startCorner": "bottom-right",
+    "direction": "horizontal"
+  },
+  "seating": {
+    "4": 7,
+    "10": 5,
+    "14": 6,
+    "20": 4,
+    "24": 21,
+    "30": 3,
+    "34": 14,
+    "40": 2,
+    "44": 12,
+    "50": 1
+  }
+}
